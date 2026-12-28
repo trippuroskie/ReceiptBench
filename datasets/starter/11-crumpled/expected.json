@@ -1,0 +1,58 @@
+{
+  "merchant": "Crooked Kettle Barbecue",
+  "location": "2716 Cedar Gulch Rd, Dry Fork, TX 78999",
+  "zip": "78999",
+  "city": "Dry Fork",
+  "state": "TX",
+  "date": "2025-07-25",
+  "items": [
+    {
+      "item": "Brisket Plate",
+      "price": 44.0,
+      "quantity": 2,
+      "unit_price": 22.0
+    },
+    {
+      "item": "Pulled Pork Sandwich",
+      "price": 13.75,
+      "quantity": 1,
+      "unit_price": 13.75
+    },
+    {
+      "item": "Smoked Wings",
+      "price": 14.5,
+      "quantity": 1,
+      "unit_price": 14.5
+    },
+    {
+      "item": "Mac & Cheese",
+      "price": 13.0,
+      "quantity": 2,
+      "unit_price": 6.5
+    },
+    {
+      "item": "Collard Greens",
+      "price": 5.75,
+      "quantity": 1,
+      "unit_price": 5.75
+    },
+    {
+      "item": "Peach Cobbler",
+      "price": 8.25,
+      "quantity": 1,
+      "unit_price": 8.25
+    },
+    {
+      "item": "Sweet Tea",
+      "price": 10.5,
+      "quantity": 3,
+      "unit_price": 3.5
+    }
+  ],
+  "summary": {
+    "subtotal": 109.75,
+    "tax": 9.05,
+    "total": 138.8,
+    "gratuity": 20.0
+  }
+}

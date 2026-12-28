@@ -1,0 +1,13 @@
+{
+  "id": "12-european-vat",
+  "description": "German restaurant bill with decimal commas, a DD.MM.YYYY date, no state, and two VAT rates already included in the prices.",
+  "tags": [
+    "restaurant",
+    "european",
+    "decimal-comma",
+    "multiple-taxes",
+    "quantities"
+  ],
+  "image": "receipt.jpg",
+  "sumNote": "The printed VAT is already included in the prices, so subtotal = total and tax is not added on top."
+}

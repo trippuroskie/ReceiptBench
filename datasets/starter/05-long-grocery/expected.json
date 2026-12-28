@@ -1,0 +1,189 @@
+{
+  "merchant": "Brindlewood Market",
+  "location": "3400 Fennel Ave, Cinder Creek, OH 43999",
+  "zip": "43999",
+  "city": "Cinder Creek",
+  "state": "OH",
+  "date": "2026-04-19",
+  "items": [
+    {
+      "item": "Bananas",
+      "price": 1.36,
+      "quantity": 1,
+      "unit_price": 1.36
+    },
+    {
+      "item": "Gala Apples",
+      "price": 5.51,
+      "quantity": 1,
+      "unit_price": 5.51
+    },
+    {
+      "item": "Limes",
+      "price": 2.37,
+      "quantity": 3,
+      "unit_price": 0.79
+    },
+    {
+      "item": "Baby Spinach 5oz",
+      "price": 3.49,
+      "quantity": 1,
+      "unit_price": 3.49
+    },
+    {
+      "item": "Yellow Onions",
+      "price": 2.5,
+      "quantity": 1,
+      "unit_price": 2.5
+    },
+    {
+      "item": "Cilantro Bunch",
+      "price": 0.99,
+      "quantity": 1,
+      "unit_price": 0.99
+    },
+    {
+      "item": "Whole Milk 1gal",
+      "price": 4.19,
+      "quantity": 1,
+      "unit_price": 4.19
+    },
+    {
+      "item": "Greek Yogurt Plain",
+      "price": 1.29,
+      "quantity": 1,
+      "unit_price": 1.29
+    },
+    {
+      "item": "Greek Yogurt Plain",
+      "price": 1.29,
+      "quantity": 1,
+      "unit_price": 1.29
+    },
+    {
+      "item": "Greek Yogurt Peach",
+      "price": 1.29,
+      "quantity": 1,
+      "unit_price": 1.29
+    },
+    {
+      "item": "Large Eggs 12ct",
+      "price": 3.89,
+      "quantity": 1,
+      "unit_price": 3.89
+    },
+    {
+      "item": "Butter Unsalted",
+      "price": 5.29,
+      "quantity": 1,
+      "unit_price": 5.29
+    },
+    {
+      "item": "Sharp Cheddar",
+      "price": 6.95,
+      "quantity": 1,
+      "unit_price": 6.95
+    },
+    {
+      "item": "Chicken Thighs",
+      "price": 9.25,
+      "quantity": 1,
+      "unit_price": 9.25
+    },
+    {
+      "item": "Ground Beef 85%",
+      "price": 9.86,
+      "quantity": 1,
+      "unit_price": 9.86
+    },
+    {
+      "item": "Sourdough Loaf",
+      "price": 4.99,
+      "quantity": 1,
+      "unit_price": 4.99
+    },
+    {
+      "item": "Flour Tortillas",
+      "price": 3.29,
+      "quantity": 1,
+      "unit_price": 3.29
+    },
+    {
+      "item": "Black Beans Can",
+      "price": 0.99,
+      "quantity": 1,
+      "unit_price": 0.99
+    },
+    {
+      "item": "Black Beans Can",
+      "price": 0.99,
+      "quantity": 1,
+      "unit_price": 0.99
+    },
+    {
+      "item": "Diced Tomatoes",
+      "price": 1.49,
+      "quantity": 1,
+      "unit_price": 1.49
+    },
+    {
+      "item": "Jasmine Rice 2lb",
+      "price": 4.59,
+      "quantity": 1,
+      "unit_price": 4.59
+    },
+    {
+      "item": "Olive Oil 500ml",
+      "price": 11.99,
+      "quantity": 1,
+      "unit_price": 11.99
+    },
+    {
+      "item": "Tortilla Chips",
+      "price": 3.99,
+      "quantity": 1,
+      "unit_price": 3.99
+    },
+    {
+      "item": "Salsa Medium",
+      "price": 3.79,
+      "quantity": 1,
+      "unit_price": 3.79
+    },
+    {
+      "item": "Sparkling Water 8pk",
+      "price": 4.99,
+      "quantity": 1,
+      "unit_price": 4.99
+    },
+    {
+      "item": "Dish Soap",
+      "price": 3.69,
+      "quantity": 1,
+      "unit_price": 3.69
+    },
+    {
+      "item": "Paper Towels 6ct",
+      "price": 10.99,
+      "quantity": 1,
+      "unit_price": 10.99
+    },
+    {
+      "item": "Hand Soap",
+      "price": 2.79,
+      "quantity": 1,
+      "unit_price": 2.79
+    },
+    {
+      "item": "Hand Soap",
+      "price": 2.79,
+      "quantity": 1,
+      "unit_price": 2.79
+    }
+  ],
+  "summary": {
+    "subtotal": 120.88,
+    "tax": 1.52,
+    "total": 122.4
+  }
+}

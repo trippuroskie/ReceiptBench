@@ -1,0 +1,98 @@
+{
+  "merchant": "Copper Newt Taproom",
+  "location": "601 Tannery Alley, Port Linden, WA",
+  "city": "Port Linden",
+  "state": "WA",
+  "date": "2025-10-24",
+  "items": [
+    {
+      "item": "Hazy IPA Pint",
+      "price": 7.5,
+      "quantity": 1,
+      "unit_price": 7.5
+    },
+    {
+      "item": "Hazy IPA Pint",
+      "price": 7.5,
+      "quantity": 1,
+      "unit_price": 7.5
+    },
+    {
+      "item": "Pilsner Pint",
+      "price": 6.5,
+      "quantity": 1,
+      "unit_price": 6.5
+    },
+    {
+      "item": "Soft Pretzel",
+      "price": 9.0,
+      "quantity": 1,
+      "unit_price": 9.0
+    },
+    {
+      "item": "Rye Old Fashioned",
+      "price": 13.0,
+      "quantity": 1,
+      "unit_price": 13.0
+    },
+    {
+      "item": "Hazy IPA Pint",
+      "price": 7.5,
+      "quantity": 1,
+      "unit_price": 7.5
+    },
+    {
+      "item": "Pilsner Pint",
+      "price": 6.5,
+      "quantity": 1,
+      "unit_price": 6.5
+    },
+    {
+      "item": "Pilsner Pint",
+      "price": 6.5,
+      "quantity": 1,
+      "unit_price": 6.5
+    },
+    {
+      "item": "Loaded Fries",
+      "price": 11.5,
+      "quantity": 1,
+      "unit_price": 11.5
+    },
+    {
+      "item": "Rye Old Fashioned",
+      "price": 13.0,
+      "quantity": 1,
+      "unit_price": 13.0
+    },
+    {
+      "item": "Hazy IPA Pint",
+      "price": 7.5,
+      "quantity": 1,
+      "unit_price": 7.5
+    },
+    {
+      "item": "Well Whiskey",
+      "price": 8.0,
+      "quantity": 1,
+      "unit_price": 8.0
+    },
+    {
+      "item": "Well Whiskey",
+      "price": 8.0,
+      "quantity": 1,
+      "unit_price": 8.0
+    },
+    {
+      "item": "Club Soda",
+      "price": 3.0,
+      "quantity": 1,
+      "unit_price": 3.0
+    }
+  ],
+  "summary": {
+    "subtotal": 115.0,
+    "tax": 11.38,
+    "total": 126.38
+  }
+}

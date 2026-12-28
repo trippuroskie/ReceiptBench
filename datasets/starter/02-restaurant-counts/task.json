@@ -1,0 +1,10 @@
+{
+  "id": "02-restaurant-counts",
+  "description": "Restaurant check with leading counts such as \"2 Draft Beer\"; the price column is the line total. Suggested tips only.",
+  "tags": [
+    "restaurant",
+    "quantities",
+    "suggested-tip"
+  ],
+  "image": "receipt.jpg"
+}

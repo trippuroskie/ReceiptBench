@@ -1,0 +1,10 @@
+{
+  "id": "03-large-party-gratuity",
+  "description": "Party of nine with unit and line price columns and a printed automatic 20% gratuity inside the total. The additional tip line is blank.",
+  "tags": [
+    "restaurant",
+    "quantities",
+    "gratuity"
+  ],
+  "image": "receipt.jpg"
+}

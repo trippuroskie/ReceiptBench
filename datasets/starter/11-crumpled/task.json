@@ -1,0 +1,12 @@
+{
+  "id": "11-crumpled",
+  "description": "Crumpled and folded receipt in uneven light with noise and strong JPEG artefacts. The tip is printed and inside the total.",
+  "tags": [
+    "restaurant",
+    "crumpled",
+    "noise",
+    "gratuity",
+    "quantities"
+  ],
+  "image": "receipt.jpg"
+}

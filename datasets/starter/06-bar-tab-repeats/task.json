@@ -1,0 +1,11 @@
+{
+  "id": "06-bar-tab-repeats",
+  "description": "Bar tab where the same drink is rung up on several separate lines, with two tax lines to add up, a tip guide but no tip, and no ZIP code.",
+  "tags": [
+    "bar",
+    "duplicates",
+    "multiple-taxes",
+    "suggested-tip"
+  ],
+  "image": "receipt.jpg"
+}

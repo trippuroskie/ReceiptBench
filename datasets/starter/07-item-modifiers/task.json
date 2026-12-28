@@ -1,0 +1,10 @@
+{
+  "id": "07-item-modifiers",
+  "description": "Diner ticket with modifiers. A modifier with its own price is an item of its own; one with no price (such as \"No onion\") is not listed.",
+  "tags": [
+    "restaurant",
+    "modifiers",
+    "quantities"
+  ],
+  "image": "receipt.jpg"
+}

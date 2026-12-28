@@ -1,0 +1,36 @@
+Read this photo of a bill or receipt and return its contents as one JSON object.
+
+Shape:
+{
+  "merchant": "Corner Cafe",
+  "location": "12 Example St, Springfield, IL 62701",
+  "zip": "62701",
+  "city": "Springfield",
+  "state": "IL",
+  "date": "2025-03-09",
+  "items": [
+    { "item": "Iced Tea", "price": 7.00, "quantity": 2, "unit_price": 3.50 },
+    { "item": "Club Sandwich", "price": 12.25, "quantity": 1, "unit_price": 12.25 }
+  ],
+  "summary": { "subtotal": 19.25, "tax": 1.54, "total": 20.79, "gratuity": 3.00 }
+}
+
+Items:
+- List every purchased item once, in printed order. Do not list taxes, tips, service charges or totals as items.
+- "price" is the amount for the whole line. "unit_price" is price divided by quantity.
+- Take a printed count such as "2x", "3 Beer" or "Coffee x2" as "quantity", and leave it out of the name. With no count, quantity is 1.
+- An extra with its own price, such as "+ add cheese 1.50", is its own item. Leave out notes without a price, such as "no onion".
+- A discount printed below the items is not an item.
+
+Summary:
+- Copy "subtotal", "tax" and "total" as printed. If several taxes are printed, add them up. Copy a tax that is already included in the prices (such as VAT) as "tax" too.
+- "gratuity" is a printed or handwritten tip, gratuity or service charge. Leave it out when there is none. Suggested tip amounts are not a tip.
+- "total" is the final printed total, not recalculated. If a tip is handwritten after it, still give the printed total.
+- If no subtotal is printed, add up the item prices. If no total is printed, add up subtotal, tax and gratuity.
+
+Other fields:
+- "date" is YYYY-MM-DD.
+- Write every amount as a plain number with a decimal point and no currency symbol.
+- Leave out any field that is not on the receipt. Do not guess.
+
+Return only the JSON object.

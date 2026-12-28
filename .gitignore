@@ -21,6 +21,11 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
+# Benchmark output, and datasets and prompts that must not be public
+jobs/
+datasets/private/
+prompts/private/
+
 # Editor & tooling
 .vscode/*
 !.vscode/extensions.json

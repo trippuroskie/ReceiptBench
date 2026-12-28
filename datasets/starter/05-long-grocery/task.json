@@ -1,0 +1,11 @@
+{
+  "id": "05-long-grocery",
+  "description": "Long grocery receipt with weighed produce, repeated lines and tax on some items only. A weighed line has quantity 1 and its line price; \"3 @ 0.79\" is a count.",
+  "tags": [
+    "grocery",
+    "long",
+    "weights",
+    "duplicates"
+  ],
+  "image": "receipt.jpg"
+}

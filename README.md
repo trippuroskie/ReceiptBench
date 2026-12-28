@@ -126,6 +126,18 @@ Start with one cheap model and one document to sanity-check your prompt before
 queueing a large matrix — a full run is `prompts × models × documents ×
 iterations` billable API calls.
 
+## Command line
+
+To compare models without the browser, use the CLI in [`bench/`](bench/README.md). It needs no `npm install`, keeps receipts and expected answers in files, saves every run, and ranks models on accuracy, speed (with spread) and cost.
+
+```bash
+npm run bench -- run --adapter mock   # free, made-up results
+npm run bench -- run --dry-run        # what a real comparison would cost
+npm run bench -- run                  # asks before it spends anything
+```
+
+It reads the key on your machine and never puts it in a bundle, so the warning below is about the browser app only.
+
 ## Security
 
 > [!IMPORTANT]
@@ -207,6 +219,10 @@ components/
   CostAccuracyMatrix.tsx Cost/accuracy matrix (no sidebar entry — unreachable)
 scripts/
   seed-demo-data.js      Synthetic demo dataset for the screenshots above
+  make-receipts.py       Generates datasets/starter
+bench/                   Command line benchmark, separate from the app (see bench/README.md)
+datasets/starter/        12 synthetic receipts with checked answers, for the CLI
+prompts/, models.json    Default prompt and model list, for the CLI
 ```
 
 See [AGENTS.md](AGENTS.md) for conventions, including how to add a model or a view.

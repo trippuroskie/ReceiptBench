@@ -1,0 +1,75 @@
+{
+  "merchant": "Pepperjack Lantern Diner",
+  "location": "45 Switchback Road, Elder Notch, CT 06999",
+  "zip": "06999",
+  "city": "Elder Notch",
+  "state": "CT",
+  "date": "2026-05-17",
+  "items": [
+    {
+      "item": "Classic Burger",
+      "price": 13.5,
+      "quantity": 1,
+      "unit_price": 13.5
+    },
+    {
+      "item": "Add Bacon",
+      "price": 2.5,
+      "quantity": 1,
+      "unit_price": 2.5
+    },
+    {
+      "item": "Sweet Potato Fries",
+      "price": 3.0,
+      "quantity": 1,
+      "unit_price": 3.0
+    },
+    {
+      "item": "Garden Omelet",
+      "price": 12.25,
+      "quantity": 1,
+      "unit_price": 12.25
+    },
+    {
+      "item": "Buttermilk Pancakes",
+      "price": 10.5,
+      "quantity": 1,
+      "unit_price": 10.5
+    },
+    {
+      "item": "Add Blueberries",
+      "price": 2.0,
+      "quantity": 1,
+      "unit_price": 2.0
+    },
+    {
+      "item": "Turkey Club",
+      "price": 14.25,
+      "quantity": 1,
+      "unit_price": 14.25
+    },
+    {
+      "item": "Extra Avocado",
+      "price": 2.25,
+      "quantity": 1,
+      "unit_price": 2.25
+    },
+    {
+      "item": "Coffee",
+      "price": 7.5,
+      "quantity": 2,
+      "unit_price": 3.75
+    },
+    {
+      "item": "Kids Grilled Cheese",
+      "price": 7.95,
+      "quantity": 1,
+      "unit_price": 7.95
+    }
+  ],
+  "summary": {
+    "subtotal": 75.7,
+    "tax": 4.81,
+    "total": 80.51
+  }
+}

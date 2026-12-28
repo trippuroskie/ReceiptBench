@@ -1,0 +1,51 @@
+{
+  "merchant": "Cantina Luna Torcida",
+  "location": "820 Mesquite Way, Palo Rojo, AZ 85999",
+  "zip": "85999",
+  "city": "Palo Rojo",
+  "state": "AZ",
+  "date": "2026-06-18",
+  "items": [
+    {
+      "item": "House Margarita",
+      "price": 36.0,
+      "quantity": 3,
+      "unit_price": 12.0
+    },
+    {
+      "item": "Guacamole & Chips",
+      "price": 12.5,
+      "quantity": 1,
+      "unit_price": 12.5
+    },
+    {
+      "item": "Street Taco Trio",
+      "price": 29.0,
+      "quantity": 2,
+      "unit_price": 14.5
+    },
+    {
+      "item": "Carne Asada Plate",
+      "price": 24.5,
+      "quantity": 1,
+      "unit_price": 24.5
+    },
+    {
+      "item": "Elote",
+      "price": 7.5,
+      "quantity": 1,
+      "unit_price": 7.5
+    },
+    {
+      "item": "Churros",
+      "price": 8.5,
+      "quantity": 1,
+      "unit_price": 8.5
+    }
+  ],
+  "summary": {
+    "subtotal": 118.0,
+    "tax": 9.48,
+    "total": 118.48
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "id": "08-happy-hour-discount",
+  "description": "Happy hour discount printed among the totals, after the subtotal. It is not a purchased item, so it is not listed; the subtotal is as printed, before the discount.",
+  "tags": [
+    "restaurant",
+    "discount",
+    "quantities"
+  ],
+  "image": "receipt.jpg",
+  "sumNote": "A 9.00 happy hour discount is printed after the subtotal, so subtotal - 9.00 + tax = total."
+}
