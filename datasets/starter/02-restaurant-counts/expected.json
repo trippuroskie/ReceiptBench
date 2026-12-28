@@ -1,0 +1,63 @@
+{
+  "merchant": "The Gilded Turnip",
+  "location": "77 Cooper Street, Maple Hollow, PA 15999",
+  "zip": "15999",
+  "city": "Maple Hollow",
+  "state": "PA",
+  "date": "2025-11-22",
+  "items": [
+    {
+      "item": "Draft Beer",
+      "price": 15.0,
+      "quantity": 2,
+      "unit_price": 7.5
+    },
+    {
+      "item": "Crispy Calamari",
+      "price": 14.5,
+      "quantity": 1,
+      "unit_price": 14.5
+    },
+    {
+      "item": "Side Caesar",
+      "price": 22.5,
+      "quantity": 3,
+      "unit_price": 7.5
+    },
+    {
+      "item": "Hanger Steak",
+      "price": 31.0,
+      "quantity": 1,
+      "unit_price": 31.0
+    },
+    {
+      "item": "Roast Chicken",
+      "price": 46.0,
+      "quantity": 2,
+      "unit_price": 23.0
+    },
+    {
+      "item": "Market Fish",
+      "price": 29.0,
+      "quantity": 1,
+      "unit_price": 29.0
+    },
+    {
+      "item": "Espresso",
+      "price": 7.0,
+      "quantity": 2,
+      "unit_price": 3.5
+    },
+    {
+      "item": "Olive Oil Cake",
+      "price": 10.5,
+      "quantity": 1,
+      "unit_price": 10.5
+    }
+  ],
+  "summary": {
+    "subtotal": 175.5,
+    "tax": 12.29,
+    "total": 187.79
+  }
+}

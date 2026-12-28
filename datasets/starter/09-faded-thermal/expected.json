@@ -1,0 +1,57 @@
+{
+  "merchant": "Noodle Observatory",
+  "location": "18 Plumeria Court, Hale Nui, HI 96999",
+  "zip": "96999",
+  "city": "Hale Nui",
+  "state": "HI",
+  "date": "2025-09-27",
+  "items": [
+    {
+      "item": "Pork Belly Ramen",
+      "price": 33.0,
+      "quantity": 2,
+      "unit_price": 16.5
+    },
+    {
+      "item": "Spicy Miso Ramen",
+      "price": 17.25,
+      "quantity": 1,
+      "unit_price": 17.25
+    },
+    {
+      "item": "Gyoza",
+      "price": 8.5,
+      "quantity": 1,
+      "unit_price": 8.5
+    },
+    {
+      "item": "Edamame",
+      "price": 6.0,
+      "quantity": 1,
+      "unit_price": 6.0
+    },
+    {
+      "item": "Karaage",
+      "price": 10.75,
+      "quantity": 1,
+      "unit_price": 10.75
+    },
+    {
+      "item": "Draft Sapphire Lager",
+      "price": 19.5,
+      "quantity": 3,
+      "unit_price": 6.5
+    },
+    {
+      "item": "Yuzu Soda",
+      "price": 4.75,
+      "quantity": 1,
+      "unit_price": 4.75
+    }
+  ],
+  "summary": {
+    "subtotal": 99.75,
+    "tax": 4.7,
+    "total": 104.45
+  }
+}

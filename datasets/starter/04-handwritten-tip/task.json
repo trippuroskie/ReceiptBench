@@ -1,0 +1,11 @@
+{
+  "id": "04-handwritten-tip",
+  "description": "Signed card slip with a handwritten tip and a handwritten final total. The expected total is the printed one, before the tip.",
+  "tags": [
+    "restaurant",
+    "handwriting",
+    "gratuity"
+  ],
+  "image": "receipt.jpg",
+  "sumNote": "The tip was written by hand after the printed total, so subtotal + tax = total and the gratuity comes on top of it."
+}

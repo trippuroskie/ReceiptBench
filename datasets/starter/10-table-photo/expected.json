@@ -1,0 +1,57 @@
+{
+  "merchant": "The Velvet Magpie",
+  "location": "302 Orchard Terrace, Whitlock, NY 12999",
+  "zip": "12999",
+  "city": "Whitlock",
+  "state": "NY",
+  "date": "2026-02-13",
+  "items": [
+    {
+      "item": "Burrata & Peaches",
+      "price": 16.5,
+      "quantity": 1,
+      "unit_price": 16.5
+    },
+    {
+      "item": "Mussels Frites",
+      "price": 24.0,
+      "quantity": 1,
+      "unit_price": 24.0
+    },
+    {
+      "item": "Duck Confit",
+      "price": 32.5,
+      "quantity": 1,
+      "unit_price": 32.5
+    },
+    {
+      "item": "Mushroom Risotto",
+      "price": 25.75,
+      "quantity": 1,
+      "unit_price": 25.75
+    },
+    {
+      "item": "Pinot Noir, Glass",
+      "price": 42.0,
+      "quantity": 3,
+      "unit_price": 14.0
+    },
+    {
+      "item": "Sparkling Water",
+      "price": 8.0,
+      "quantity": 1,
+      "unit_price": 8.0
+    },
+    {
+      "item": "Creme Brulee",
+      "price": 22.0,
+      "quantity": 2,
+      "unit_price": 11.0
+    }
+  ],
+  "summary": {
+    "subtotal": 170.75,
+    "tax": 13.66,
+    "total": 184.41
+  }
+}

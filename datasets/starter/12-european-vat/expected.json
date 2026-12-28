@@ -1,0 +1,62 @@
+{
+  "merchant": "Gasthaus Silberdachs",
+  "location": "Lindengasse 14, 48999 Neubruck",
+  "zip": "48999",
+  "city": "Neubruck",
+  "date": "2026-03-07",
+  "items": [
+    {
+      "item": "Helles 0,5 l",
+      "price": 14.7,
+      "quantity": 3,
+      "unit_price": 4.9
+    },
+    {
+      "item": "Apfelschorle 0,4 l",
+      "price": 4.2,
+      "quantity": 1,
+      "unit_price": 4.2
+    },
+    {
+      "item": "Käsespätzle",
+      "price": 14.5,
+      "quantity": 1,
+      "unit_price": 14.5
+    },
+    {
+      "item": "Rahmschnitzel",
+      "price": 37.8,
+      "quantity": 2,
+      "unit_price": 18.9
+    },
+    {
+      "item": "Kartoffelsuppe",
+      "price": 6.9,
+      "quantity": 1,
+      "unit_price": 6.9
+    },
+    {
+      "item": "Gurkensalat",
+      "price": 9.6,
+      "quantity": 2,
+      "unit_price": 4.8
+    },
+    {
+      "item": "Apfelstrudel",
+      "price": 7.8,
+      "quantity": 1,
+      "unit_price": 7.8
+    },
+    {
+      "item": "Espresso",
+      "price": 5.6,
+      "quantity": 2,
+      "unit_price": 2.8
+    }
+  ],
+  "summary": {
+    "subtotal": 101.1,
+    "tax": 8.92,
+    "total": 101.1
+  }
+}

@@ -34,6 +34,11 @@ ReceiptBench is a **benchmarking tool for OCR pipelines**. Users evaluate vision
 - `scripts/seed-demo-data.js` – synthetic prompts/receipts/results for demoing the UI with no API key.
   Paste into the browser console and reload. Used to produce the README screenshots.
 
+- `bench/` – the command line benchmark, a separate program that shares no code with the app. Plain `.mjs`
+  with JSDoc types and **no dependencies**, so it runs without `npm install`. `cli.mjs` has the commands,
+  `lib/runner.mjs` runs and resumes jobs, `lib/score.mjs` scores, `lib/adapters/` talks to models.
+  Its data is in `datasets/`, `prompts/` and `models.json`. See `bench/README.md`.
+
 ## Conventions
 
 - **Views:** Controlled by `ViewState` in `App.tsx`; sidebar drives `setView`. Adding a view = new `ViewState` + nav item in `Sidebar` + branch in `App.tsx`.
@@ -55,6 +60,9 @@ npm run dev
 ```
 
 Build: `npm run build`. Preview: `npm run preview`.
+
+Test the CLI: `npm test` (free, calls no model). Try it: `npm run bench -- run --adapter mock`.
+Never start a paid run (`run` or `resume` with the default adapter) without the user's yes to its cost.
 
 ## Gotchas
 

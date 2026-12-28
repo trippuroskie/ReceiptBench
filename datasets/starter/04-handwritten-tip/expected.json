@@ -1,0 +1,46 @@
+{
+  "merchant": "Tumblewick Grill",
+  "location": "1530 Old Ferry Pike, Quarry Bend, TN 37999",
+  "zip": "37999",
+  "city": "Quarry Bend",
+  "state": "TN",
+  "date": "2026-01-23",
+  "items": [
+    {
+      "item": "Smash Burger",
+      "price": 15.95,
+      "quantity": 1,
+      "unit_price": 15.95
+    },
+    {
+      "item": "BBQ Half Chicken",
+      "price": 22.5,
+      "quantity": 1,
+      "unit_price": 22.5
+    },
+    {
+      "item": "Skillet Cornbread",
+      "price": 7.25,
+      "quantity": 1,
+      "unit_price": 7.25
+    },
+    {
+      "item": "Lemonade",
+      "price": 8.5,
+      "quantity": 2,
+      "unit_price": 4.25
+    },
+    {
+      "item": "Bourbon Pecan Tart",
+      "price": 9.75,
+      "quantity": 1,
+      "unit_price": 9.75
+    }
+  ],
+  "summary": {
+    "subtotal": 63.95,
+    "tax": 6.24,
+    "total": 70.19,
+    "gratuity": 13.5
+  }
+}

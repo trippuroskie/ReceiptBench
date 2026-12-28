@@ -1,0 +1,10 @@
+{
+  "id": "01-cafe-clean",
+  "description": "Clean cafe receipt. Suggested tip amounts are printed but no tip was given.",
+  "tags": [
+    "cafe",
+    "clean",
+    "suggested-tip"
+  ],
+  "image": "receipt.jpg"
+}

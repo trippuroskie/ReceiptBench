@@ -1,0 +1,45 @@
+{
+  "merchant": "Quillfeather Coffee",
+  "location": "214 Lantern Row, Alder Falls, CO 80999",
+  "zip": "80999",
+  "city": "Alder Falls",
+  "state": "CO",
+  "date": "2026-03-14",
+  "items": [
+    {
+      "item": "Oat Milk Latte",
+      "price": 5.75,
+      "quantity": 1,
+      "unit_price": 5.75
+    },
+    {
+      "item": "Drip Coffee",
+      "price": 3.25,
+      "quantity": 1,
+      "unit_price": 3.25
+    },
+    {
+      "item": "Almond Croissant",
+      "price": 4.95,
+      "quantity": 1,
+      "unit_price": 4.95
+    },
+    {
+      "item": "Avocado Toast",
+      "price": 11.5,
+      "quantity": 1,
+      "unit_price": 11.5
+    },
+    {
+      "item": "Blood Orange Soda",
+      "price": 4.25,
+      "quantity": 1,
+      "unit_price": 4.25
+    }
+  ],
+  "summary": {
+    "subtotal": 29.7,
+    "tax": 2.41,
+    "total": 32.11
+  }
+}

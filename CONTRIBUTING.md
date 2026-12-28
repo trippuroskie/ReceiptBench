@@ -36,7 +36,8 @@ produced, so use it when a change affects them.
 
 ## Before you open a PR
 
-There is no test suite or linter configured yet. Please verify manually:
+The CLI in `bench/` has tests: run `npm test`. They are free and need no key. After changing a dataset, also run
+`npm run bench -- check`. The browser app has no test suite or linter yet. Please verify it manually:
 
 - `npm run build` succeeds. (Vite does not typecheck; run `npx tsc --noEmit` separately.)
 - `npx tsc --noEmit` reports no *new* errors. There are currently **2 known baseline errors** —
@@ -80,7 +81,7 @@ mechanics of common changes. In brief:
 - Aborting in-flight requests on cancel, so cancelling actually stops billing.
 - Exporting results to CSV/JSON.
 - Document types beyond receipts (invoices, IDs, forms) — the pipeline is generic, but the UI copy assumes receipts.
-- Tests. There are none; a first suite around `utils/evaluator.ts` would be a good start.
+- Tests for the browser app. There are none; a first suite around `utils/evaluator.ts` would be a good start.
 
 ## License
 

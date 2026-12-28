@@ -1,0 +1,76 @@
+{
+  "merchant": "Saltglass Oyster House",
+  "location": "9 Breakwater Lane, Lantern Bay, MA 02599",
+  "zip": "02599",
+  "city": "Lantern Bay",
+  "state": "MA",
+  "date": "2025-08-16",
+  "items": [
+    {
+      "item": "Half Shell Oysters (Dozen)",
+      "price": 108.0,
+      "quantity": 3,
+      "unit_price": 36.0
+    },
+    {
+      "item": "Clam Chowder",
+      "price": 38.0,
+      "quantity": 4,
+      "unit_price": 9.5
+    },
+    {
+      "item": "Lobster Roll",
+      "price": 96.0,
+      "quantity": 3,
+      "unit_price": 32.0
+    },
+    {
+      "item": "Fish & Chips",
+      "price": 43.0,
+      "quantity": 2,
+      "unit_price": 21.5
+    },
+    {
+      "item": "Grilled Swordfish",
+      "price": 68.0,
+      "quantity": 2,
+      "unit_price": 34.0
+    },
+    {
+      "item": "Caesar Salad",
+      "price": 26.0,
+      "quantity": 2,
+      "unit_price": 13.0
+    },
+    {
+      "item": "Kids Pasta",
+      "price": 11.0,
+      "quantity": 1,
+      "unit_price": 11.0
+    },
+    {
+      "item": "House White, Bottle",
+      "price": 84.0,
+      "quantity": 2,
+      "unit_price": 42.0
+    },
+    {
+      "item": "Iced Tea",
+      "price": 18.75,
+      "quantity": 5,
+      "unit_price": 3.75
+    },
+    {
+      "item": "Key Lime Pie",
+      "price": 36.0,
+      "quantity": 4,
+      "unit_price": 9.0
+    }
+  ],
+  "summary": {
+    "subtotal": 528.75,
+    "tax": 37.01,
+    "total": 671.51,
+    "gratuity": 105.75
+  }
+}
