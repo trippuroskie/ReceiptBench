@@ -42,6 +42,9 @@ function summariseModel(model, unordered) {
   const trials = [...unordered].sort((a, b) => compareText(String(a.taskId), String(b.taskId)) || a.attempt - b.attempt);
   const completed = trials.filter(isCompleted);
   const costs = trials.map((trial) => trial.costUsd).filter(Number.isFinite);
+  // Money spent on replies that a retry replaced. It belongs in the total, but is not what a receipt costs.
+  const replaced = trials.map((trial) => trial.previousCostUsd).filter(Number.isFinite);
+  const spending = [...costs, ...replaced];
   const meanTokens = (key) => mean(trials.map((trial) => trial.usage?.[key]));
   return {
     label: model.label,
@@ -57,7 +60,7 @@ function summariseModel(model, unordered) {
     billExactRate: mean(trials.map((trial) => Number(isExact(trial)))),
     latency: summariseLatency(completed.map((trial) => trial.latencyMs)),
     costPerReceipt: mean(costs),
-    costTotal: costs.length === 0 ? null : costs.reduce((sum, cost) => sum + cost, 0),
+    costTotal: spending.length === 0 ? null : spending.reduce((sum, cost) => sum + cost, 0),
     tokens: { input: meanTokens('inputTokens'), output: meanTokens('outputTokens'), reasoning: meanTokens('reasoningTokens') },
     rank: 0,
     onFrontier: false,

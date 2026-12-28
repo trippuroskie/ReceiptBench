@@ -191,6 +191,23 @@ test('a timed-out request may be billed, so it uses up budget', async (t) => {
   assert.equal(outcome.spentUsd, 0);
 });
 
+test('a resumed job still counts the timeouts of the trial it stopped in', async (t) => {
+  // One request may cost $0.0151: a retry does not fit under the cap, and after a resume not even a first try does.
+  const { run, dir, config } = await setup(t, { attempts: 1, models: ['acme/fast'], maxCostUsd: 0.02, retries: 2, concurrency: 1 });
+  let calls = 0;
+  const slow = fake(async () => { calls += 1; throw new AdapterError({ kind: 'timeout', message: 'Slow', retryable: true }); });
+  assert.deepEqual([(await run(slow)).reason, calls], ['budget', 1]);
+  const again = await run(slow, { resume: true });
+  assert.deepEqual([again.reason, calls], ['budget', 1]);
+  assert.ok(Math.abs(again.uncertainUsd - 0.0151) < 1e-12);
+
+  const done = await run(fake(async () => reply({ costUsd: 0.001 })), { resume: true, config: { ...config, maxCostUsd: 1 } });
+  assert.equal(done.status, 'completed');
+  const job = await loadJob(dir);
+  assert.equal(job.unfinished.size, 0);
+  assert.equal(job.trials.reduce((sum, trial) => sum + (trial.timedOutRequests ?? 0), 0), 1);
+});
+
 test('a free adapter ignores the cap', async (t) => {
   const { run } = await setup(t, { maxCostUsd: 0 });
   assert.equal((await run(createMock({ sleepScale: 0 }))).status, 'completed');

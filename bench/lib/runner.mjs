@@ -89,7 +89,20 @@ async function readResult(dir, trialId) {
   }
 }
 
-/** @returns {Promise<{dir:string, config:object, trials:object[]}>} */
+const UNFINISHED = 'unfinished.json';
+
+/** Requests of an unfinished trial that may still be billed, so that a resumed job keeps counting them. */
+async function readUnfinished(dir, trialId) {
+  try {
+    const { timedOutRequests } = JSON.parse(await readFile(path.join(dir, trialId, UNFINISHED), 'utf8'));
+    return Number.isInteger(timedOutRequests) && timedOutRequests > 0 ? timedOutRequests : 0;
+  } catch (error) {
+    if (error.code === 'ENOENT' || error instanceof SyntaxError) return 0;
+    throw error;
+  }
+}
+
+/** @returns {Promise<{dir:string, config:object, trials:object[], unfinished:Map<string, number>}>} */
 export async function loadJob(dir) {
   let config;
   try {
@@ -99,11 +112,14 @@ export async function loadJob(dir) {
   }
   if (config.schemaVersion !== SCHEMA_VERSION) throw new Error(`${dir} was saved in format ${config.schemaVersion}; this version reads ${SCHEMA_VERSION}`);
   const trials = [];
+  const unfinished = new Map();
   for (const { trialId } of planTrials(config)) {
     const result = await readResult(dir, trialId);
     if (result) trials.push(result);
+    const requests = await readUnfinished(dir, trialId);
+    if (requests) unfinished.set(trialId, requests);
   }
-  return { dir, config, trials };
+  return { dir, config, trials, unfinished };
 }
 
 /** Trials a resume would run. */
@@ -147,7 +163,7 @@ async function lockJob(dir) {
  * Keeps known spending plus the worst case of what is running under the cap.
  * A paid request that timed out may still be billed, so its worst case stays counted.
  */
-function createBudget({ config, paid, trials }) {
+function createBudget({ config, paid, trials, unfinished }) {
   const cap = paid && Number.isFinite(config.maxCostUsd) ? config.maxCostUsd : Infinity;
   const worst = (model) => worstCaseUsd(model, { prompt: config.prompt.text, maxTokens: config.maxTokens });
   const dearest = new Map();
@@ -164,6 +180,7 @@ function createBudget({ config, paid, trials }) {
       const model = config.models.find((m) => m.label === t.model.label);
       uncertain += (t.timedOutRequests ?? 0) * reserveFor(model);
     }
+    for (const { trialId, model } of planTrials(config)) uncertain += (unfinished.get(trialId) ?? 0) * reserveFor(model);
   }
   return {
     get spent() { return spent; },
@@ -213,7 +230,7 @@ export async function runJob({
     const queue = pendingTrials(before, { retryErrors }).map((t) => ({ ...t, task: tasks.get(t.taskId) }));
     const earlier = new Map(before.trials.map((t) => [t.trialId, t]));
     const total = planTrials(config).length;
-    const budget = createBudget({ config, paid: adapter.paid, trials: before.trials });
+    const budget = createBudget({ config, paid: adapter.paid, trials: before.trials, unfinished: before.unfinished });
     let done = total - queue.length;
     let stop = null;
     let crash = null;
@@ -232,7 +249,7 @@ export async function runJob({
     if (signal?.aborted) interrupted();
     signal?.addEventListener('abort', interrupted, { once: true });
 
-    /** One request after another until one answers. Null means the trial stays unfinished. */
+    /** One request after another until one answers, or `unfinished` when the job stops first. */
     async function request(trial, image, reservation) {
       const { model, task, attempt } = trial;
       let timedOutRequests = 0;
@@ -247,7 +264,11 @@ export async function runJob({
           return { reply, startedAt, latencyMs: reply.latencyMs ?? performance.now() - started, requests, timedOutRequests };
         } catch (error) {
           const latencyMs = performance.now() - started;
-          if (signal?.aborted) return null;
+          // The provider may have finished, and billed, a request that was cut off here.
+          if (signal?.aborted) {
+            budget.timedOut(model);
+            return { unfinished: true, timedOutRequests: timedOutRequests + 1 };
+          }
           if (error.name !== 'AdapterError') throw error;
           if (error.kind === 'timeout') {
             timedOutRequests += 1;
@@ -255,21 +276,21 @@ export async function runJob({
           }
           if (error.fatal) {
             stopWith('fatal', error.message);
-            return null;
+            return { unfinished: true, timedOutRequests };
           }
           const tooLong = (error.retryAfterMs ?? 0) > MAX_RETRY_AFTER_MS;
           if (!error.retryable || tooLong || requests > config.retries) return { error, startedAt, latencyMs, requests, timedOutRequests };
-          if (stop) return null;
+          if (stop) return { unfinished: true, timedOutRequests };
           if (!budget.fits(model, reservation.held)) {
             stopWith('budget', budgetMessage());
-            return null;
+            return { unfinished: true, timedOutRequests };
           }
           const delayMs = Math.max(error.retryAfterMs ?? 0, backoffMs(requests - 1, backoff, random));
           onEvent({ type: 'retry', trialId: trial.trialId, model, delayMs, message: error.message });
           try {
             await sleep(delayMs, undefined, { signal: halt.signal });
           } catch {
-            return null;
+            return { unfinished: true, timedOutRequests };
           }
         }
       }
@@ -299,20 +320,26 @@ export async function runJob({
       } finally {
         reservation.release();
       }
-      if (!outcome) return;
+      const trialDir = path.join(dir, trialId);
+      const carried = before.unfinished.get(trialId) ?? 0;
+      if (outcome.unfinished) {
+        if (!adapter.paid || !outcome.timedOutRequests) return;
+        await mkdir(trialDir, { recursive: true });
+        await writeJson(path.join(trialDir, UNFINISHED), { timedOutRequests: carried + outcome.timedOutRequests });
+        return;
+      }
       const { reply } = outcome;
       const usage = reply?.usage ?? null;
       const priced = usage ? priceTokens(model, usage.inputTokens, usage.outputTokens) : null;
       const costUsd = reply ? reply.costUsd ?? priced : null;
       budget.add(model, costUsd);
-      const trialDir = path.join(dir, trialId);
       await mkdir(trialDir, { recursive: true });
       // The text goes first: result.json is what marks a trial as finished.
       if (reply) await writeAtomic(path.join(trialDir, 'response.txt'), reply.text);
       else await rm(path.join(trialDir, 'response.txt'), { force: true });
       const old = earlier.get(trialId);
       const previousCostUsd = (old?.costUsd ?? 0) + (old?.previousCostUsd ?? 0);
-      const timedOutRequests = outcome.timedOutRequests + (old?.timedOutRequests ?? 0);
+      const timedOutRequests = outcome.timedOutRequests + carried + (old?.timedOutRequests ?? 0);
       const result = {
         schemaVersion: SCHEMA_VERSION, trialId, taskId: task.id, attempt,
         model: { id: model.id, effort: model.effort, label: model.label, name: model.name },
@@ -329,6 +356,7 @@ export async function runJob({
         finishReason: reply?.finishReason ?? null,
       };
       await writeJson(path.join(trialDir, 'result.json'), result);
+      await rm(path.join(trialDir, UNFINISHED), { force: true });
       done += 1;
       onEvent({ type: 'trial', result, done, total, spentUsd: budget.spent });
     }
