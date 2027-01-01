@@ -180,3 +180,9 @@ test('trial detail shows only what is wrong', () => {
   assert.match(text, /attempt 3: FAILED\n {2}http 503: busy/);
   assert.match(renderTrialDetail([]), /No trials/);
 });
+
+test('replies that a retry replaced count in the total, not in the cost of a receipt', () => {
+  const [one] = summariseJob(job(['a/one'], [trial('a/one', 'cafe', 1, 1, { costUsd: 0.001, previousCostUsd: 0.009 })])).models;
+  assert.ok(Math.abs(one.costTotal - 0.01) < 1e-12);
+  assert.equal(one.costPerReceipt, 0.001);
+});
